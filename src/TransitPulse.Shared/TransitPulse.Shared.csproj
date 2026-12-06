@@ -8,6 +8,9 @@
     <PackageReference Include="Grpc.Tools" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Data/Migrations/*.sql" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Official GTFS Realtime schema (Apache 2.0), compiled to C# at build time. -->
     <Protobuf Include="Feeds/Proto/gtfs-realtime.proto" GrpcServices="None" />
   </ItemGroup>
