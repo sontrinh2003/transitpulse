@@ -117,7 +117,7 @@ public static class SampleGenerator
         var alert = new Alert
         {
             HeaderText = Text($"Buses replace trains between {a} and {b}"),
-            DescriptionText = Text($"Buses replace trains between {a} and {b} due to works. Allow up to 20 minutes extra travel time."),
+            DescriptionText = Text("Due to works. Allow up to 20 minutes extra travel time."),
             Effect = Alert.Types.Effect.ReducedService,
         };
         alert.InformedEntity.Add(new EntitySelector { RouteId = line.RouteId });

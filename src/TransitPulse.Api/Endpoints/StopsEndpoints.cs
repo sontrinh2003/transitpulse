@@ -19,6 +19,7 @@ public static class StopsEndpoints
             var cancelled = snapshot.CancelledTrips.ToHashSet();
             var scheduled = await staticData.GetScheduledDeparturesAsync(stationId, clock.GetUtcNow(), Window, ct);
 
+            // Ordered by when trains will actually leave, like a platform display.
             return Results.Ok(scheduled.Select(s =>
             {
                 // No live data for a trip means it hasn't been reported yet: show it as scheduled.
@@ -36,7 +37,7 @@ public static class StopsEndpoints
                     expectedAt = delayMinutes is { } d ? s.ScheduledAt.AddMinutes(d) : (DateTimeOffset?)null,
                     cancelled = cancelled.Contains(s.TripId),
                 };
-            }));
+            }).OrderBy(d => d.expectedAt ?? d.ScheduledAt));
         });
     }
 }

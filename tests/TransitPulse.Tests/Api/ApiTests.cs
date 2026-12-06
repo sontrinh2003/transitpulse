@@ -140,6 +140,16 @@ public class ApiTests(TestDb db) : IClassFixture<TestDb>, IAsyncLifetime
     }
 
     [Fact]
+    public async Task Departures_SortedByExpectedTime()
+    {
+        // The 9:00 Sandringham train is 4 minutes late; trains a platform board shows after it must not leave before it.
+        var deps = (await Json(await Client().GetAsync("/api/stops/vic:rail:FSS/departures"))).EnumerateArray()
+            .Select(d => (d.GetProperty("expectedAt").ValueKind == JsonValueKind.Null ? d.GetProperty("scheduledAt") : d.GetProperty("expectedAt")).GetDateTimeOffset())
+            .ToList();
+        deps.ShouldBe(deps.Order().ToList());
+    }
+
+    [Fact]
     public async Task Departures_UnknownStation404() =>
         (await Client().GetAsync("/api/stops/nowhere/departures")).StatusCode.ShouldBe(HttpStatusCode.NotFound);
 
