@@ -5,7 +5,7 @@ namespace TransitPulse.Tests;
 /// <summary>Builds GTFS Realtime messages for tests.</summary>
 public static class FeedBuilder
 {
-    public record Stop(string StopId, int? ArrivalDelay = null, int? DepartureDelay = null, long? ArrivalTime = null);
+    public record StopUpdate(string StopId, int? ArrivalDelay = null, int? DepartureDelay = null, long? ArrivalTime = null);
 
     public static FeedMessage Feed(params FeedEntity[] entities)
     {
@@ -17,10 +17,10 @@ public static class FeedBuilder
         return feed;
     }
 
-    public static FeedEntity Trip(string tripId, string routeId, params Stop[] stops) =>
+    public static FeedEntity Trip(string tripId, string routeId, params StopUpdate[] stops) =>
         Trip(tripId, routeId, cancelled: false, startDate: null, stops);
 
-    public static FeedEntity Trip(string tripId, string routeId, bool cancelled, string? startDate, params Stop[] stops)
+    public static FeedEntity Trip(string tripId, string routeId, bool cancelled, string? startDate, params StopUpdate[] stops)
     {
         var descriptor = new TripDescriptor { TripId = tripId, RouteId = routeId };
         if (cancelled) descriptor.ScheduleRelationship = TripDescriptor.Types.ScheduleRelationship.Canceled;

@@ -1,4 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- dotnet run starts from the repo root, so relative paths like samples/feeds work as documented -->
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)/../..</RunWorkingDirectory>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../TransitPulse.Shared/TransitPulse.Shared.csproj" />
   </ItemGroup>

@@ -45,7 +45,7 @@ public sealed class StaticDataRepository(NpgsqlDataSource db)
         // Trips after midnight belong to the previous service date (GTFS times past 24:00:00).
         foreach (var serviceDate in new[] { today.AddDays(-1), today, today.AddDays(1) })
         {
-            var services = (await ActiveServicesAsync(conn, serviceDate, ct)).ToArray();
+            var services = (await GetActiveServicesAsync(conn, serviceDate, ct)).ToArray();
             if (services.Length == 0) continue;
 
             var rows = await conn.QueryAsync<(string TripId, string RouteId, string Headsign, string Arrival)>(
@@ -95,7 +95,13 @@ public sealed class StaticDataRepository(NpgsqlDataSource db)
             .ToList();
     }
 
-    private static async Task<IEnumerable<string>> ActiveServicesAsync(NpgsqlConnection conn, DateOnly date,
+    public async Task<IReadOnlyList<string>> GetActiveServicesAsync(DateOnly date, CancellationToken ct = default)
+    {
+        await using var conn = await db.OpenConnectionAsync(ct);
+        return (await GetActiveServicesAsync(conn, date, ct)).ToList();
+    }
+
+    private static async Task<IEnumerable<string>> GetActiveServicesAsync(NpgsqlConnection conn, DateOnly date,
         CancellationToken ct)
     {
         var dayIndex = ((int)date.DayOfWeek + 6) % 7 + 1; // Postgres arrays are 1-based; Monday = 1

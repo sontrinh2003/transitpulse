@@ -18,8 +18,9 @@ public sealed record Settings
     public string? TransitApiKey { get; init; }
     public required FeedMode FeedMode { get; init; }
     public required string ReplayDir { get; init; }
-    public string? FeedTripUpdatesUrl { get; init; }
-    public string? FeedServiceAlertsUrl { get; init; }
+    public required string FeedTripUpdatesUrl { get; init; }
+    public required string FeedServiceAlertsUrl { get; init; }
+    public required string FeedKeyHeader { get; init; }
     public required int PollIntervalSeconds { get; init; }
     public required int HistoryRetentionDays { get; init; }
     public required int WorkerHealthPort { get; init; }
@@ -29,6 +30,9 @@ public sealed record Settings
     public required int StaleAfterSeconds { get; init; }
     public required string JourneyPlannerUrl { get; init; }
     public required string GtfsSource { get; init; }
+
+    private const string MetroFeedBase =
+        "https://api.opendata.transport.vic.gov.au/opendata/public-transport/gtfs/realtime/v1/metro";
 
     public const string DefaultPostgres =
         "Host=localhost;Database=transitpulse;Username=transitpulse;Password=transitpulse";
@@ -68,8 +72,10 @@ public sealed record Settings
             TransitApiKey = Optional("TRANSIT_API_KEY"),
             FeedMode = mode,
             ReplayDir = Text("REPLAY_DIR", "samples/feeds"),
-            FeedTripUpdatesUrl = Optional("FEED_TRIP_UPDATES_URL"),
-            FeedServiceAlertsUrl = Optional("FEED_SERVICE_ALERTS_URL"),
+            FeedTripUpdatesUrl = Text("FEED_TRIP_UPDATES_URL", $"{MetroFeedBase}/trip-updates"),
+            FeedServiceAlertsUrl = Text("FEED_SERVICE_ALERTS_URL", $"{MetroFeedBase}/service-alerts"),
+            // The dataset page says "KeyID"; its OpenAPI file says "Ocp-Apim-Subscription-Key".
+            FeedKeyHeader = Text("FEED_KEY_HEADER", "KeyID"),
             PollIntervalSeconds = Positive("POLL_INTERVAL_SECONDS", 30),
             HistoryRetentionDays = Positive("HISTORY_RETENTION_DAYS", 14),
             WorkerHealthPort = Positive("WORKER_HEALTH_PORT", 8081),

@@ -12,9 +12,9 @@ public class FeedAnalyzerTests
     public void StopDelays_UsesArrivalThenDepartureThenPrevious()
     {
         var feed = Feed(Trip("t1", "r1",
-            new Stop("FSS", ArrivalDelay: 60),
-            new Stop("RMD", DepartureDelay: 120),
-            new Stop("SYR")));
+            new StopUpdate("FSS", ArrivalDelay: 60),
+            new StopUpdate("RMD", DepartureDelay: 120),
+            new StopUpdate("SYR")));
         var delays = FeedAnalyzer.StopDelays(feed, Same);
         delays.Select(d => d.DelaySeconds).ShouldBe([60, 120, 120]);
     }
@@ -22,14 +22,14 @@ public class FeedAnalyzerTests
     [Fact]
     public void StopDelays_FirstStopWithoutDelay_IsZero()
     {
-        var delays = FeedAnalyzer.StopDelays(Feed(Trip("t1", "r1", new Stop("FSS"))), Same);
+        var delays = FeedAnalyzer.StopDelays(Feed(Trip("t1", "r1", new StopUpdate("FSS"))), Same);
         delays.Single().DelaySeconds.ShouldBe(0);
     }
 
     [Fact]
     public void StopDelays_MapsPlatformToStation()
     {
-        var feed = Feed(Trip("t1", "r1", new Stop("FSS-P1", ArrivalDelay: 30)));
+        var feed = Feed(Trip("t1", "r1", new StopUpdate("FSS-P1", ArrivalDelay: 30)));
         var delays = FeedAnalyzer.StopDelays(feed, id => id == "FSS-P1" ? "FSS" : id);
         delays.Single().StopId.ShouldBe("FSS");
     }
@@ -38,7 +38,7 @@ public class FeedAnalyzerTests
     public void StopDelays_CarriesTripDetails()
     {
         var feed = Feed(Trip("t1", "r1", cancelled: false, startDate: "20261206",
-            new Stop("FSS", ArrivalDelay: 30, ArrivalTime: 1_765_000_100)));
+            new StopUpdate("FSS", ArrivalDelay: 30, ArrivalTime: 1_765_000_100)));
         var d = FeedAnalyzer.StopDelays(feed, Same).Single();
         d.TripId.ShouldBe("t1");
         d.RouteId.ShouldBe("r1");
@@ -49,7 +49,7 @@ public class FeedAnalyzerTests
     [Fact]
     public void StopDelays_CancelledTripFlagged()
     {
-        var feed = Feed(Trip("t1", "r1", cancelled: true, startDate: null, new Stop("FSS")));
+        var feed = Feed(Trip("t1", "r1", cancelled: true, startDate: null, new StopUpdate("FSS")));
         FeedAnalyzer.StopDelays(feed, Same).Single().Cancelled.ShouldBeTrue();
     }
 
@@ -66,8 +66,8 @@ public class FeedAnalyzerTests
     public void SectionDelays_AveragesAcrossTrips()
     {
         var feed = Feed(
-            Trip("t1", "r1", new Stop("FSS", ArrivalDelay: 0), new Stop("RMD", ArrivalDelay: 120)),
-            Trip("t2", "r1", new Stop("FSS", ArrivalDelay: 0), new Stop("RMD", ArrivalDelay: 240)));
+            Trip("t1", "r1", new StopUpdate("FSS", ArrivalDelay: 0), new StopUpdate("RMD", ArrivalDelay: 120)),
+            Trip("t2", "r1", new StopUpdate("FSS", ArrivalDelay: 0), new StopUpdate("RMD", ArrivalDelay: 240)));
         var sections = FeedAnalyzer.SectionDelays(Line, FeedAnalyzer.StopDelays(feed, Same));
         sections[new SectionKey("FSS", "RMD")].ShouldBe(3.0);
     }
@@ -75,7 +75,7 @@ public class FeedAnalyzerTests
     [Fact]
     public void SectionDelays_ReverseDirectionCountsSameSection()
     {
-        var feed = Feed(Trip("t1", "r1", new Stop("RMD", ArrivalDelay: 0), new Stop("FSS", ArrivalDelay: 300)));
+        var feed = Feed(Trip("t1", "r1", new StopUpdate("RMD", ArrivalDelay: 0), new StopUpdate("FSS", ArrivalDelay: 300)));
         var sections = FeedAnalyzer.SectionDelays(Line, FeedAnalyzer.StopDelays(feed, Same));
         sections[new SectionKey("FSS", "RMD")].ShouldBe(5.0);
     }
@@ -83,7 +83,7 @@ public class FeedAnalyzerTests
     [Fact]
     public void SectionDelays_NonAdjacentPairIgnored()
     {
-        var feed = Feed(Trip("t1", "r1", new Stop("FSS", ArrivalDelay: 0), new Stop("SYR", ArrivalDelay: 600)));
+        var feed = Feed(Trip("t1", "r1", new StopUpdate("FSS", ArrivalDelay: 0), new StopUpdate("SYR", ArrivalDelay: 600)));
         FeedAnalyzer.SectionDelays(Line, FeedAnalyzer.StopDelays(feed, Same)).ShouldBeEmpty();
     }
 
@@ -91,7 +91,7 @@ public class FeedAnalyzerTests
     public void SectionDelays_CancelledTripExcluded()
     {
         var feed = Feed(Trip("t1", "r1", cancelled: true, startDate: null,
-            new Stop("FSS", ArrivalDelay: 0), new Stop("RMD", ArrivalDelay: 600)));
+            new StopUpdate("FSS", ArrivalDelay: 0), new StopUpdate("RMD", ArrivalDelay: 600)));
         FeedAnalyzer.SectionDelays(Line, FeedAnalyzer.StopDelays(feed, Same)).ShouldBeEmpty();
     }
 

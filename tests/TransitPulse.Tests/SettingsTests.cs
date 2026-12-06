@@ -27,6 +27,9 @@ public class SettingsTests
         s.StaleAfterSeconds.ShouldBe(120);
         s.JourneyPlannerUrl.ShouldBe("https://www.ptv.vic.gov.au/journey");
         s.GtfsSource.ShouldBe("samples/gtfs-mini");
+        s.FeedTripUpdatesUrl.ShouldBe("https://api.opendata.transport.vic.gov.au/opendata/public-transport/gtfs/realtime/v1/metro/trip-updates");
+        s.FeedServiceAlertsUrl.ShouldBe("https://api.opendata.transport.vic.gov.au/opendata/public-transport/gtfs/realtime/v1/metro/service-alerts");
+        s.FeedKeyHeader.ShouldBe("KeyID");
     }
 
     [Fact]
