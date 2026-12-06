@@ -12,3 +12,6 @@ node_modules/
 *.user
 .vs/
 .idea/
+
+# Replay feeds made by "TransitPulse.Worker generate-samples": different on every run
+samples/feeds/
