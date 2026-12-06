@@ -1,3 +1,4 @@
+global using TransitPulse;
 namespace TransitPulse.Tests;
 
 public static class RepoRoot
