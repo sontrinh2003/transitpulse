@@ -39,6 +39,7 @@ export function lineDetail(overrides: Partial<LineDetail> = {}): LineDetail {
     onTimeToday: 82,
     onTime7Days: 88,
     alternativesThresholdMinutes: 15,
+    sampleData: false,
     ...overrides,
   }
 }

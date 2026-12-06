@@ -49,7 +49,8 @@ public sealed class PollingService(
         var delays = FeedAnalyzer.StopDelays(fetch.TripUpdates, ToStation);
         var alerts = fetch.Alerts is null ? [] : FeedAnalyzer.Alerts(fetch.Alerts, ToStation, now);
         var lines = await _static.GetLinesAsync(ct);
-        var snapshot = SnapshotBuilder.Build(lines, delays, alerts, settings.DelayedSectionMinutes, now);
+        var snapshot = SnapshotBuilder.Build(lines, delays, alerts, settings.DelayedSectionMinutes, now)
+            with { IsSample = settings.FeedMode == FeedMode.Replay };
 
         await _durable.SaveAsync(snapshot, ct);
         try

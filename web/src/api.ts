@@ -37,6 +37,8 @@ export interface LineDetail extends LineSummary {
   generatedAt: string
   stale: boolean
   alternativesThresholdMinutes: number
+  /** True when the Worker is replaying sample feeds rather than reading Transport Victoria live. */
+  sampleData: boolean
 }
 
 export interface Alternative { kind: 'bus-replacement' | 'train' | 'nearby' | 'planner'; text: string; url: string | null }

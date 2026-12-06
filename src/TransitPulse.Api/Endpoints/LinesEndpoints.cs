@@ -44,6 +44,7 @@ public static class LinesEndpoints
                 onTimeToday = todayPct,
                 onTime7Days = weekPct,
                 settings.AlternativesThresholdMinutes,
+                sampleData = snapshot.IsSample,
             });
         });
 

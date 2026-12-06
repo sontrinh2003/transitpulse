@@ -90,6 +90,7 @@ button { font: inherit; color: inherit; }
   .ontime div { text-align: left; }
 }
 
+.sample { padding: 10px 14px; margin-bottom: 16px; border-radius: 6px; border: 2px dashed var(--ink-soft); color: var(--ink); font-weight: 700; }
 .stale { padding: 10px 14px; margin-bottom: 16px; border-radius: 6px; background: color-mix(in srgb, var(--delay) 16%, var(--surface)); border: 1px solid var(--delay); }
 
 .alerts { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }

@@ -34,7 +34,7 @@ public class ApiTests(TestDb db) : IClassFixture<TestDb>, IAsyncLifetime
             new("2-SHM-0-090000", "2-SHM", "vic:rail:FSS", 240, null, null, false),
             new("2-FKN-0-090000", "2-FKN", "vic:rail:FSS", 0, null, null, true),
         };
-        var snapshot = SnapshotBuilder.Build(lines, delays, [bus], 3, Now);
+        var snapshot = SnapshotBuilder.Build(lines, delays, [bus], 3, Now) with { IsSample = true };
         await new PostgresSnapshotStore(db.DataSource).SaveAsync(snapshot);
         await using var redis = await ConnectionMultiplexer.ConnectAsync(TestDb.RedisConnection);
         await new RedisSnapshotStore(redis).SaveAsync(snapshot);
@@ -91,6 +91,7 @@ public class ApiTests(TestDb db) : IClassFixture<TestDb>, IAsyncLifetime
         body.GetProperty("alternativesThresholdMinutes").GetInt32().ShouldBe(15);
         body.GetProperty("stale").GetBoolean().ShouldBeFalse();
         body.GetProperty("generatedAt").GetDateTimeOffset().ShouldBe(Now);
+        body.GetProperty("sampleData").GetBoolean().ShouldBeTrue();
     }
 
     [Fact]

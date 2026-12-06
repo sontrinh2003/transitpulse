@@ -13,6 +13,9 @@ public sealed record NetworkSnapshot(
     IReadOnlyDictionary<string, int> StopDelays, // key: "tripId|stationId"
     IReadOnlyList<string> CancelledTrips)
 {
+    /// <summary>True when the Worker is replaying sample feeds: the dashboard must say so.</summary>
+    public bool IsSample { get; init; }
+
     public static string StopDelayKey(string tripId, string stationId) => $"{tripId}|{stationId}";
 
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)

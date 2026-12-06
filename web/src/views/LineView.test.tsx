@@ -27,6 +27,19 @@ describe('LineView', () => {
     expect(await screen.findByRole('status')).toHaveTextContent(/not been updated since/)
   })
 
+  it('LineView_SampleData_IsLabelled', async () => {
+    mockApi({ '/api/lines/2-SHM': { body: lineDetail({ sampleData: true }) } })
+    render(<LineView routeId="2-SHM" />)
+    expect(await screen.findByText(/Sample data/)).toBeInTheDocument()
+  })
+
+  it('LineView_LiveData_NoSampleLabel', async () => {
+    mockApi({ '/api/lines/2-SHM': { body: lineDetail({ sampleData: false }) } })
+    render(<LineView routeId="2-SHM" />)
+    await screen.findByText(/Data as of/)
+    expect(screen.queryByText(/Sample data/)).not.toBeInTheDocument()
+  })
+
   it('LineView_ShowsDataTimeInMelbourne', async () => {
     mockApi({ '/api/lines/2-SHM': { body: lineDetail({ generatedAt: '2026-12-07T06:42:00Z' }) } })
     render(<LineView routeId="2-SHM" />)

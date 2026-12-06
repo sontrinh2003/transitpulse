@@ -16,7 +16,7 @@ public sealed class SingletonLock(string connectionString) : IAsyncDisposable
 
     public async Task<bool> TryAcquireAsync(CancellationToken ct)
     {
-        if (Held && _conn is { State: System.Data.ConnectionState.Open }) return true;
+        if (Held && _conn is not null && await StillConnectedAsync(_conn, ct)) return true;
 
         Held = false;
         if (_conn is not null) await _conn.DisposeAsync();
@@ -30,6 +30,22 @@ public sealed class SingletonLock(string connectionString) : IAsyncDisposable
             _conn = null;
         }
         return Held;
+    }
+
+    // A connection can report itself open after Postgres has dropped it (a restart, a failover);
+    // only a round trip proves the session, and so the lock, still exists.
+    private static async Task<bool> StillConnectedAsync(NpgsqlConnection conn, CancellationToken ct)
+    {
+        try
+        {
+            await using var ping = new NpgsqlCommand("select 1", conn);
+            await ping.ExecuteScalarAsync(ct);
+            return true;
+        }
+        catch (Exception ex) when (ex is NpgsqlException or InvalidOperationException)
+        {
+            return false;
+        }
     }
 
     public async ValueTask DisposeAsync()

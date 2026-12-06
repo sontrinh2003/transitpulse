@@ -39,8 +39,8 @@ public class PollingServiceTests(TestDb db) : IClassFixture<TestDb>, IAsyncLifet
         public Task<NetworkSnapshot?> LoadAsync(CancellationToken ct = default) => Task.FromResult(Saved);
     }
 
-    private PollingService Service(IFeedSource feed, ISnapshotStore? cache = null) => new(
-        feed, db.DataSource, cache ?? new MemoryStore(), TestSettings.Load(), new TestClock(Now), new WorkerState(),
+    private PollingService Service(IFeedSource feed, ISnapshotStore? cache = null, Settings? settings = null) => new(
+        feed, db.DataSource, cache ?? new MemoryStore(), settings ?? TestSettings.Load(), new TestClock(Now), new WorkerState(),
         NullLogger<PollingService>.Instance);
 
     private static FeedFetch Good() => new(
@@ -86,6 +86,21 @@ public class PollingServiceTests(TestDb db) : IClassFixture<TestDb>, IAsyncLifet
         (await service.PollOnceAsync(CancellationToken.None)).Observations.ShouldBe(0);
         (await new ObservationRepository(db.DataSource).CountAsync("2-SHM", new DateOnly(2026, 12, 7), new DateOnly(2026, 12, 7)))
             .ShouldBe((1, 1));
+    }
+
+    [Fact]
+    public async Task Poll_ReplayMode_MarksSnapshotAsSample()
+    {
+        await Service(new FixedFeed(Good())).PollOnceAsync(CancellationToken.None);
+        (await new PostgresSnapshotStore(db.DataSource).LoadAsync())!.IsSample.ShouldBeTrue();
+    }
+
+    [Fact]
+    public async Task Poll_LiveMode_NotSample()
+    {
+        var live = TestSettings.Load(("FEED_MODE", "live"), ("TRANSIT_API_KEY", "k"));
+        await Service(new FixedFeed(Good()), settings: live).PollOnceAsync(CancellationToken.None);
+        (await new PostgresSnapshotStore(db.DataSource).LoadAsync())!.IsSample.ShouldBeFalse();
     }
 
     [Fact]

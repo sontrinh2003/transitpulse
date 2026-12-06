@@ -36,6 +36,12 @@ export function LineView({ routeId }: { routeId: string }) {
         <p className="asof">Data as of {formatTime(line.generatedAt)}</p>
       </header>
 
+      {line.sampleData && (
+        <p className="sample">
+          Sample data: this is a generated demonstration feed, not live information from Transport Victoria.
+        </p>
+      )}
+
       {line.stale && (
         <p role="status" className="stale">
           This line has not been updated since {formatTime(line.generatedAt)}. The live feed may be down; times below may be out of date.
