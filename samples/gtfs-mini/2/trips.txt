@@ -1,0 +1,317 @@
+route_id,service_id,trip_id,trip_headsign,direction_id
+2-SHM,ALL,2-SHM-0-050000,Sandringham,0
+2-SHM,ALL,2-SHM-0-051500,Sandringham,0
+2-SHM,ALL,2-SHM-0-053000,Sandringham,0
+2-SHM,ALL,2-SHM-0-054500,Sandringham,0
+2-SHM,ALL,2-SHM-0-060000,Sandringham,0
+2-SHM,ALL,2-SHM-0-061500,Sandringham,0
+2-SHM,ALL,2-SHM-0-063000,Sandringham,0
+2-SHM,ALL,2-SHM-0-064500,Sandringham,0
+2-SHM,ALL,2-SHM-0-070000,Sandringham,0
+2-SHM,ALL,2-SHM-0-071500,Sandringham,0
+2-SHM,ALL,2-SHM-0-073000,Sandringham,0
+2-SHM,ALL,2-SHM-0-074500,Sandringham,0
+2-SHM,ALL,2-SHM-0-080000,Sandringham,0
+2-SHM,ALL,2-SHM-0-081500,Sandringham,0
+2-SHM,ALL,2-SHM-0-083000,Sandringham,0
+2-SHM,ALL,2-SHM-0-084500,Sandringham,0
+2-SHM,ALL,2-SHM-0-090000,Sandringham,0
+2-SHM,ALL,2-SHM-0-091500,Sandringham,0
+2-SHM,ALL,2-SHM-0-093000,Sandringham,0
+2-SHM,ALL,2-SHM-0-094500,Sandringham,0
+2-SHM,ALL,2-SHM-0-100000,Sandringham,0
+2-SHM,ALL,2-SHM-0-101500,Sandringham,0
+2-SHM,ALL,2-SHM-0-103000,Sandringham,0
+2-SHM,ALL,2-SHM-0-104500,Sandringham,0
+2-SHM,ALL,2-SHM-0-110000,Sandringham,0
+2-SHM,ALL,2-SHM-0-111500,Sandringham,0
+2-SHM,ALL,2-SHM-0-113000,Sandringham,0
+2-SHM,ALL,2-SHM-0-114500,Sandringham,0
+2-SHM,ALL,2-SHM-0-120000,Sandringham,0
+2-SHM,ALL,2-SHM-0-121500,Sandringham,0
+2-SHM,ALL,2-SHM-0-123000,Sandringham,0
+2-SHM,ALL,2-SHM-0-124500,Sandringham,0
+2-SHM,ALL,2-SHM-0-130000,Sandringham,0
+2-SHM,ALL,2-SHM-0-131500,Sandringham,0
+2-SHM,ALL,2-SHM-0-133000,Sandringham,0
+2-SHM,ALL,2-SHM-0-134500,Sandringham,0
+2-SHM,ALL,2-SHM-0-140000,Sandringham,0
+2-SHM,ALL,2-SHM-0-141500,Sandringham,0
+2-SHM,ALL,2-SHM-0-143000,Sandringham,0
+2-SHM,ALL,2-SHM-0-144500,Sandringham,0
+2-SHM,ALL,2-SHM-0-150000,Sandringham,0
+2-SHM,ALL,2-SHM-0-151500,Sandringham,0
+2-SHM,ALL,2-SHM-0-153000,Sandringham,0
+2-SHM,ALL,2-SHM-0-154500,Sandringham,0
+2-SHM,ALL,2-SHM-0-160000,Sandringham,0
+2-SHM,ALL,2-SHM-0-161500,Sandringham,0
+2-SHM,ALL,2-SHM-0-163000,Sandringham,0
+2-SHM,ALL,2-SHM-0-164500,Sandringham,0
+2-SHM,ALL,2-SHM-0-170000,Sandringham,0
+2-SHM,ALL,2-SHM-0-171500,Sandringham,0
+2-SHM,ALL,2-SHM-0-173000,Sandringham,0
+2-SHM,ALL,2-SHM-0-174500,Sandringham,0
+2-SHM,ALL,2-SHM-0-180000,Sandringham,0
+2-SHM,ALL,2-SHM-0-181500,Sandringham,0
+2-SHM,ALL,2-SHM-0-183000,Sandringham,0
+2-SHM,ALL,2-SHM-0-184500,Sandringham,0
+2-SHM,ALL,2-SHM-0-190000,Sandringham,0
+2-SHM,ALL,2-SHM-0-191500,Sandringham,0
+2-SHM,ALL,2-SHM-0-193000,Sandringham,0
+2-SHM,ALL,2-SHM-0-194500,Sandringham,0
+2-SHM,ALL,2-SHM-0-200000,Sandringham,0
+2-SHM,ALL,2-SHM-0-201500,Sandringham,0
+2-SHM,ALL,2-SHM-0-203000,Sandringham,0
+2-SHM,ALL,2-SHM-0-204500,Sandringham,0
+2-SHM,ALL,2-SHM-0-210000,Sandringham,0
+2-SHM,ALL,2-SHM-0-211500,Sandringham,0
+2-SHM,ALL,2-SHM-0-213000,Sandringham,0
+2-SHM,ALL,2-SHM-0-214500,Sandringham,0
+2-SHM,ALL,2-SHM-0-220000,Sandringham,0
+2-SHM,ALL,2-SHM-0-221500,Sandringham,0
+2-SHM,ALL,2-SHM-0-223000,Sandringham,0
+2-SHM,ALL,2-SHM-0-224500,Sandringham,0
+2-SHM,ALL,2-SHM-0-230000,Sandringham,0
+2-SHM,ALL,2-SHM-0-231500,Sandringham,0
+2-SHM,ALL,2-SHM-0-233000,Sandringham,0
+2-SHM,ALL,2-SHM-0-234500,Sandringham,0
+2-SHM,ALL,2-SHM-0-240000,Sandringham,0
+2-SHM,ALL,2-SHM-0-241500,Sandringham,0
+2-SHM,ALL,2-SHM-0-243000,Sandringham,0
+2-SHM,ALL,2-SHM-1-050000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-051500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-053000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-054500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-060000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-061500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-063000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-064500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-070000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-071500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-073000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-074500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-080000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-081500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-083000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-084500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-090000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-091500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-093000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-094500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-100000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-101500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-103000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-104500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-110000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-111500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-113000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-114500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-120000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-121500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-123000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-124500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-130000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-131500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-133000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-134500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-140000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-141500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-143000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-144500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-150000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-151500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-153000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-154500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-160000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-161500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-163000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-164500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-170000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-171500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-173000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-174500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-180000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-181500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-183000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-184500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-190000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-191500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-193000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-194500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-200000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-201500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-203000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-204500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-210000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-211500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-213000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-214500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-220000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-221500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-223000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-224500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-230000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-231500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-233000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-234500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-240000,Flinders Street,1
+2-SHM,ALL,2-SHM-1-241500,Flinders Street,1
+2-SHM,ALL,2-SHM-1-243000,Flinders Street,1
+2-FKN,ALL,2-FKN-0-050000,Caulfield,0
+2-FKN,ALL,2-FKN-0-051500,Caulfield,0
+2-FKN,ALL,2-FKN-0-053000,Caulfield,0
+2-FKN,ALL,2-FKN-0-054500,Caulfield,0
+2-FKN,ALL,2-FKN-0-060000,Caulfield,0
+2-FKN,ALL,2-FKN-0-061500,Caulfield,0
+2-FKN,ALL,2-FKN-0-063000,Caulfield,0
+2-FKN,ALL,2-FKN-0-064500,Caulfield,0
+2-FKN,ALL,2-FKN-0-070000,Caulfield,0
+2-FKN,ALL,2-FKN-0-071500,Caulfield,0
+2-FKN,ALL,2-FKN-0-073000,Caulfield,0
+2-FKN,ALL,2-FKN-0-074500,Caulfield,0
+2-FKN,ALL,2-FKN-0-080000,Caulfield,0
+2-FKN,ALL,2-FKN-0-081500,Caulfield,0
+2-FKN,ALL,2-FKN-0-083000,Caulfield,0
+2-FKN,ALL,2-FKN-0-084500,Caulfield,0
+2-FKN,ALL,2-FKN-0-090000,Caulfield,0
+2-FKN,ALL,2-FKN-0-091500,Caulfield,0
+2-FKN,ALL,2-FKN-0-093000,Caulfield,0
+2-FKN,ALL,2-FKN-0-094500,Caulfield,0
+2-FKN,ALL,2-FKN-0-100000,Caulfield,0
+2-FKN,ALL,2-FKN-0-101500,Caulfield,0
+2-FKN,ALL,2-FKN-0-103000,Caulfield,0
+2-FKN,ALL,2-FKN-0-104500,Caulfield,0
+2-FKN,ALL,2-FKN-0-110000,Caulfield,0
+2-FKN,ALL,2-FKN-0-111500,Caulfield,0
+2-FKN,ALL,2-FKN-0-113000,Caulfield,0
+2-FKN,ALL,2-FKN-0-114500,Caulfield,0
+2-FKN,ALL,2-FKN-0-120000,Caulfield,0
+2-FKN,ALL,2-FKN-0-121500,Caulfield,0
+2-FKN,ALL,2-FKN-0-123000,Caulfield,0
+2-FKN,ALL,2-FKN-0-124500,Caulfield,0
+2-FKN,ALL,2-FKN-0-130000,Caulfield,0
+2-FKN,ALL,2-FKN-0-131500,Caulfield,0
+2-FKN,ALL,2-FKN-0-133000,Caulfield,0
+2-FKN,ALL,2-FKN-0-134500,Caulfield,0
+2-FKN,ALL,2-FKN-0-140000,Caulfield,0
+2-FKN,ALL,2-FKN-0-141500,Caulfield,0
+2-FKN,ALL,2-FKN-0-143000,Caulfield,0
+2-FKN,ALL,2-FKN-0-144500,Caulfield,0
+2-FKN,ALL,2-FKN-0-150000,Caulfield,0
+2-FKN,ALL,2-FKN-0-151500,Caulfield,0
+2-FKN,ALL,2-FKN-0-153000,Caulfield,0
+2-FKN,ALL,2-FKN-0-154500,Caulfield,0
+2-FKN,ALL,2-FKN-0-160000,Caulfield,0
+2-FKN,ALL,2-FKN-0-161500,Caulfield,0
+2-FKN,ALL,2-FKN-0-163000,Caulfield,0
+2-FKN,ALL,2-FKN-0-164500,Caulfield,0
+2-FKN,ALL,2-FKN-0-170000,Caulfield,0
+2-FKN,ALL,2-FKN-0-171500,Caulfield,0
+2-FKN,ALL,2-FKN-0-173000,Caulfield,0
+2-FKN,ALL,2-FKN-0-174500,Caulfield,0
+2-FKN,ALL,2-FKN-0-180000,Caulfield,0
+2-FKN,ALL,2-FKN-0-181500,Caulfield,0
+2-FKN,ALL,2-FKN-0-183000,Caulfield,0
+2-FKN,ALL,2-FKN-0-184500,Caulfield,0
+2-FKN,ALL,2-FKN-0-190000,Caulfield,0
+2-FKN,ALL,2-FKN-0-191500,Caulfield,0
+2-FKN,ALL,2-FKN-0-193000,Caulfield,0
+2-FKN,ALL,2-FKN-0-194500,Caulfield,0
+2-FKN,ALL,2-FKN-0-200000,Caulfield,0
+2-FKN,ALL,2-FKN-0-201500,Caulfield,0
+2-FKN,ALL,2-FKN-0-203000,Caulfield,0
+2-FKN,ALL,2-FKN-0-204500,Caulfield,0
+2-FKN,ALL,2-FKN-0-210000,Caulfield,0
+2-FKN,ALL,2-FKN-0-211500,Caulfield,0
+2-FKN,ALL,2-FKN-0-213000,Caulfield,0
+2-FKN,ALL,2-FKN-0-214500,Caulfield,0
+2-FKN,ALL,2-FKN-0-220000,Caulfield,0
+2-FKN,ALL,2-FKN-0-221500,Caulfield,0
+2-FKN,ALL,2-FKN-0-223000,Caulfield,0
+2-FKN,ALL,2-FKN-0-224500,Caulfield,0
+2-FKN,ALL,2-FKN-0-230000,Caulfield,0
+2-FKN,ALL,2-FKN-0-231500,Caulfield,0
+2-FKN,ALL,2-FKN-0-233000,Caulfield,0
+2-FKN,ALL,2-FKN-0-234500,Caulfield,0
+2-FKN,ALL,2-FKN-0-240000,Caulfield,0
+2-FKN,ALL,2-FKN-0-241500,Caulfield,0
+2-FKN,ALL,2-FKN-0-243000,Caulfield,0
+2-FKN,ALL,2-FKN-1-050000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-051500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-053000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-054500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-060000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-061500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-063000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-064500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-070000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-071500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-073000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-074500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-080000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-081500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-083000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-084500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-090000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-091500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-093000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-094500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-100000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-101500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-103000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-104500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-110000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-111500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-113000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-114500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-120000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-121500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-123000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-124500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-130000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-131500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-133000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-134500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-140000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-141500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-143000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-144500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-150000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-151500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-153000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-154500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-160000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-161500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-163000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-164500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-170000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-171500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-173000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-174500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-180000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-181500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-183000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-184500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-190000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-191500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-193000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-194500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-200000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-201500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-203000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-204500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-210000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-211500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-213000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-214500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-220000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-221500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-223000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-224500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-230000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-231500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-233000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-234500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-240000,Flinders Street,1
+2-FKN,ALL,2-FKN-1-241500,Flinders Street,1
+2-FKN,ALL,2-FKN-1-243000,Flinders Street,1

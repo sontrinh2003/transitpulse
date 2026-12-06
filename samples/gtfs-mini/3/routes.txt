@@ -1,0 +1,4 @@
+route_id,agency_id,route_short_name,route_long_name,route_type
+3-6,PTV,6,Route 6,0
+3-72,PTV,72,Route 72,0
+3-75,PTV,75,Route 75,0
