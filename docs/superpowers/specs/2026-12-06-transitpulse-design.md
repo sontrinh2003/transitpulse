@@ -1,6 +1,6 @@
 # TransitPulse: design
 
-Date: 2026-12-06 · Status: draft for approval
+Date: 2026-12-06 · Status: approved; built and merged to `main` (PR #1)
 
 ## Intent
 
@@ -32,7 +32,7 @@ The why shapes every decision: the **operations** should be realistic; the **app
 
 ## Constraints
 
-- **Data:** Transport Victoria GTFS Realtime feeds (CC BY 4.0). API key in request header `KeyID`. Rate limit 24 calls per 60 s per mode. Protocol Buffers. Metro feeds used: Trip Updates and Service Alerts.
+- **Data:** Transport Victoria GTFS Realtime feeds (CC BY 4.0). API key in a request header: `KeyID` per the dataset page, `Ocp-Apim-Subscription-Key` per its OpenAPI file, so the header name is configurable (`FEED_KEY_HEADER`). Rate limit 24 calls per 60 s per mode. Protocol Buffers. Metro feeds used: Trip Updates and Service Alerts.
 - **Static data:** realtime feeds carry IDs only. Names, line order and stop locations come from the GTFS Schedule (static timetable) download, which covers all modes.
 - **Key not yet issued** (expected 2026-12-07); development must not depend on it.
 - **Son's machine:** Windows 10, 16 GB, WSL2 Ubuntu 26.04, Docker Desktop. Everything must run comfortably beside a local Kubernetes cluster later.
@@ -49,28 +49,105 @@ Son picked A.
 
 For alternatives, a self-hosted journey planner (OpenTripPlanner) was ruled out: several GB of memory just for Melbourne, too heavy for the laptop beside Kubernetes and for a free cloud tier. The official timetable API returns raw data, not journey plans.
 
-## Architecture
+## Architecture (as built)
+
+### The parts
 
 ```
-Transport Victoria feeds ──► Worker ──► Postgres ◄── API ◄── Web (React, nginx)
-  (Trip Updates,            (polls,     (history,     (.NET,     (browser)
-   Service Alerts)           1 copy)     static data)  2+ copies)
-                               │                         │
-                               └────────► Redis ◄────────┘
-                                     (latest snapshot)
-GTFS Schedule zip ──► Importer (run once, then exits) ──► Postgres
+                     Transport Victoria live feeds
+                                 │ (1)
+                                 ▼
+ Importer ──(0)──► Postgres ◄─(2)─ Worker ─(3)─► Redis
+ (runs once)          │                            │
+                      └──(4)──────► API ◄─────(5)──┘
+                                     ▲
+                                     │ (6)
+                               Web dashboard
 ```
 
-One repo, `transitpulse`:
+0. The Importer writes the timetable and the database schema, once.
+1. The Worker fetches the live feeds every 30 seconds (one copy only).
+2. It reads line and station order from Postgres, and writes the snapshot copy and the arrival history there.
+3. It writes the same snapshot to Redis.
+4. The API reads the timetable and history from Postgres, plus the snapshot copy if Redis is unavailable.
+5. The API reads the latest snapshot from Redis: the fast path.
+6. The dashboard, running in the browser, asks the API for JSON on `/api` every 30 seconds.
+
+The Worker and the API never talk to each other directly: only through Postgres and Redis.
+
+| Service | Role | Runs as | Kubernetes shape (Night 4) |
+|---|---|---|---|
+| **Importer** | Applies database migrations; loads the timetable | Once, then exits 0 (success) or 1 (failure) | Job |
+| **Worker** | Polls the live feeds, builds the snapshot, records arrivals | **Exactly one copy** (rate limit); a second copy stands by on a lock | Deployment with one replica |
+| **API** | Answers the dashboard's questions with JSON | Any number of copies | Deployment, scaled |
+| **Web** | Draws the dashboard; runs in the user's browser | Static files (Vite dev server locally, nginx later) | Deployment or static hosting |
+| **Postgres** | Long-term memory: timetable, history, a copy of the snapshot | Always on; data on disk | StatefulSet or managed database |
+| **Redis** | Fast memory: the latest snapshot only (a cache) | Always on; contents disposable | Deployment |
+
+### What the Worker does on every poll
+
+1. **Reads** the lines and their station order from Postgres (loaded by the Importer).
+2. **Fetches** the Trip Updates and Service Alerts feeds (or replays sample files).
+3. **Builds** the snapshot in memory: each section's state and average delay, each line's status, active alerts, per-stop delays and cancellations.
+4. **Writes the same snapshot to both** Postgres and Redis, side by side. Redis is a parallel copy, not a step on the way to Postgres.
+5. **Records arrivals** (stops whose arrival time has passed) in Postgres, for the on-time figures.
+6. Once an hour, deletes history older than 14 days.
+
+### Who reads and writes what
+
+| Data | Written by | Read by | Stored in |
+|---|---|---|---|
+| Timetable: lines, stations, trips, stop times, calendar | Importer | Worker (line order), API (departures) | Postgres |
+| Tram and bus stop locations and their routes | Importer | API (nearby alternatives) | Postgres |
+| Live snapshot | Worker, every poll | API: Redis first, Postgres copy if Redis is down or empty | Redis **and** Postgres |
+| Arrival history (14 days) | Worker | API (on-time % today and over 7 days) | Postgres only: it can't be re-created, so it never lives only in a cache |
+| Worker status (lock held, last success, last error) | Worker | Worker's own health endpoint | Memory, plus Postgres |
+| Schema version | Importer (migrations) | Importer | Postgres |
+
+The rule behind the split: **Redis only holds what can be re-created.** The snapshot is rebuilt every 30 seconds, so losing it costs nothing; history and the timetable can't be re-created from the live feed, so they belong in Postgres.
+
+### How a dashboard request flows
 
 ```
-src/Shared/     .NET class library: database models, schema, config binding
-src/Api/        .NET web API
-src/Worker/     .NET worker service
-src/Importer/   .NET console app
-web/            React (Vite, TypeScript)
-tests/          .NET tests (+ web tests)
-docs/
+Browser ── GET /api/lines/2-SHM ──► API ──► Redis: latest snapshot (fallback: Postgres copy)
+                                        └─► Postgres: on-time % for the line
+        ◄──────────── JSON ─────────────┘
+```
+
+The web app only ever calls the relative path `/api`, so the same build works anywhere: locally the Vite dev server forwards `/api` to the API on port 5080; in containers, nginx or an ingress does (Night 2 and Night 4).
+
+### Why the Worker and API never talk directly
+
+They share only the stores. So the API can scale to any number of copies without creating a second poller, and the Worker can crash or restart without taking the website down: the API keeps serving the last snapshot, and the dashboard says when it's old.
+
+### When something fails
+
+| Failure | What a user sees | Why |
+|---|---|---|
+| Redis down | Dashboard works normally | API reads the Postgres copy; `/health/ready` reports `degraded` (still 200) |
+| Worker down | Last snapshot, then a "not updated since" banner after 2 minutes | API serves what's stored; on-time figures stop growing |
+| Live feed errors (bad key, 429, timeout, bad data) | Last snapshot, then the stale banner | Worker keeps the last good snapshot, records the error, backs off up to 5 minutes |
+| Second Worker started by mistake | Nothing | It waits on the Postgres advisory lock and takes over only if the first goes away |
+| Postgres restarts | Brief errors, then normal | A Worker that lost its lock notices on the next poll and stops |
+| No data yet (before the first import or poll) | "Waiting for data" | API answers 503 "no data yet", never a crash |
+| **Postgres down (known gap)** | **Dashboard errors**, although Redis still has a snapshot | The Worker can't poll (it needs line data); the API's on-time and timetable lookups fail, so whole requests return 500; `/health/ready` returns 503. Planned as the **Night 5 incident drill**: break it, diagnose it from logs and health checks, then add graceful degradation (serve the snapshot without the Postgres-only parts) test-first. |
+
+### Running it
+
+- **Locally (now):** Postgres and Redis run as Ubuntu services; the Importer runs once; the Worker, API and web dev server each run in their own terminal, because each stays in the foreground.
+- **Night 2:** Docker Compose starts and stops the whole stack with one command.
+
+### Repo layout
+
+```
+src/TransitPulse.Shared/     settings, domain rules, feed parsing, snapshot, database access
+src/TransitPulse.Importer/   console app: migrate + import
+src/TransitPulse.Worker/     polling service + health port + sample generator
+src/TransitPulse.Api/        web API
+web/                         React (Vite, TypeScript)
+tests/TransitPulse.Tests/    .NET tests (unit + integration against real Postgres and Redis)
+samples/                     sample timetable and generated replay feeds
+docs/                        design, plan, test cases appendix
 ```
 
 ### Shared
@@ -87,16 +164,16 @@ Idempotent: re-running replaces the static data. Exits 0 on success, non-zero on
 - Every `POLL_INTERVAL_SECONDS` (default 30), fetches metro Trip Updates and Service Alerts. Stays well under the rate limit.
 - **Feed mode** `FEED_MODE=live|replay`. `replay` reads recorded feed files from a folder in a loop, so everything works without a key and without spending rate limit. Recorded samples are committed (they contain no secrets).
 - Writes the latest computed snapshot (per-line sections, delays, alerts, departures) to Redis, and history (observed delays per trip/stop) to Postgres.
-- Records the time of its last successful poll (in Redis and Postgres) so freshness can be checked.
+- Records the time of its last successful poll (in memory for its health endpoint, and in Postgres); the snapshot's own timestamp shows freshness to the API.
 - Deletes history older than `HISTORY_RETENTION_DAYS` (default 14).
 - Must run as exactly one copy. If a second copy starts, it must not double-poll: it takes a lock (Postgres advisory lock) and idles if it can't get it. This turns a deployment mistake into a log line instead of a ban.
 - Exposes a small HTTP port (`WORKER_HEALTH_PORT`, default 8081) with `GET /health/live` and `GET /health/status` (holds the lock? time of last successful poll?), so Kubernetes can probe it on Night 4.
-- Until the API key arrives, replay samples are synthetic feeds generated in the repo; once the key works, real samples are recorded and committed.
+- Until the API key arrives, replay samples are synthetic feeds made by `generate-samples` from the timetable in Postgres; once the key works, real samples are recorded. Snapshots built from replayed data are flagged as sample data, and the dashboard says so.
 
 ### API
 Read-only JSON API:
 - `GET /api/lines`: every line with status (normal / delayed / disrupted) and on-time % today and 7 days.
-- `GET /api/lines/{id}`: line detail: ordered stations, per-section state (normal, delayed with average minutes, bus replacement), active alerts.
+- `GET /api/lines/{id}`: line detail: ordered stations, per-section state (normal, delayed with average minutes, bus replacement), active alerts, data time, a stale flag, the alternatives threshold and whether the data is sample data.
 - `GET /api/lines/{id}/alternatives?from={stopId}&to={stopId}`: alternatives for a disrupted or heavily delayed stretch.
 - `GET /api/stops/{id}/departures`: next departures with live delay.
 - Health: `GET /health/live` (process is up), `GET /health/ready` (Postgres and Redis reachable), and the freshness of the latest snapshot reported in `/health/ready`'s body.
