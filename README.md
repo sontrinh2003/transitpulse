@@ -105,6 +105,8 @@ dotnet test                  # needs the local Postgres and Redis
 cd web && npm test -- --run
 ```
 
+Every test case, with what it proves, is listed in the [test cases appendix](docs/test-cases.md).
+
 Database tests create and drop their own `transitpulse_test_*` databases. Point them elsewhere with `TEST_POSTGRES_CONNECTION` and `TEST_REDIS_CONNECTION` (Redis tests use database 15).
 
 ## Not included on purpose
