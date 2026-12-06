@@ -1,0 +1,4 @@
+stop_id,stop_name,stop_lat,stop_lon
+T-GLM,Glenferrie Rd/Malvern Rd #44,-37.8665,145.031
+T-CHH,Chapel St/High St #34,-37.851,144.9935
+T-FAR,Burwood Hwy/Middleborough Rd #71,-37.858,145.153

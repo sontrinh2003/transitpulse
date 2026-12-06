@@ -1,0 +1,58 @@
+stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station
+vic:rail:FSS,Flinders Street Railway Station,-37.8183,144.9671,1,
+vic:rail:FSS:P1,Flinders Street Railway Station Platform 1,-37.8183,144.9671,0,vic:rail:FSS
+vic:rail:FSS:P2,Flinders Street Railway Station Platform 2,-37.8183,144.9671,0,vic:rail:FSS
+vic:rail:RMD,Richmond Railway Station,-37.824,144.99,1,
+vic:rail:RMD:P1,Richmond Railway Station Platform 1,-37.824,144.99,0,vic:rail:RMD
+vic:rail:RMD:P2,Richmond Railway Station Platform 2,-37.824,144.99,0,vic:rail:RMD
+vic:rail:SYR,South Yarra Railway Station,-37.8384,144.9925,1,
+vic:rail:SYR:P1,South Yarra Railway Station Platform 1,-37.8384,144.9925,0,vic:rail:SYR
+vic:rail:SYR:P2,South Yarra Railway Station Platform 2,-37.8384,144.9925,0,vic:rail:SYR
+vic:rail:PRA,Prahran Railway Station,-37.8497,144.9898,1,
+vic:rail:PRA:P1,Prahran Railway Station Platform 1,-37.8497,144.9898,0,vic:rail:PRA
+vic:rail:PRA:P2,Prahran Railway Station Platform 2,-37.8497,144.9898,0,vic:rail:PRA
+vic:rail:WIN,Windsor Railway Station,-37.8562,144.9919,1,
+vic:rail:WIN:P1,Windsor Railway Station Platform 1,-37.8562,144.9919,0,vic:rail:WIN
+vic:rail:WIN:P2,Windsor Railway Station Platform 2,-37.8562,144.9919,0,vic:rail:WIN
+vic:rail:BCV,Balaclava Railway Station,-37.8695,144.9935,1,
+vic:rail:BCV:P1,Balaclava Railway Station Platform 1,-37.8695,144.9935,0,vic:rail:BCV
+vic:rail:BCV:P2,Balaclava Railway Station Platform 2,-37.8695,144.9935,0,vic:rail:BCV
+vic:rail:RIP,Ripponlea Railway Station,-37.8762,144.9952,1,
+vic:rail:RIP:P1,Ripponlea Railway Station Platform 1,-37.8762,144.9952,0,vic:rail:RIP
+vic:rail:RIP:P2,Ripponlea Railway Station Platform 2,-37.8762,144.9952,0,vic:rail:RIP
+vic:rail:ELS,Elsternwick Railway Station,-37.8843,145.0003,1,
+vic:rail:ELS:P1,Elsternwick Railway Station Platform 1,-37.8843,145.0003,0,vic:rail:ELS
+vic:rail:ELS:P2,Elsternwick Railway Station Platform 2,-37.8843,145.0003,0,vic:rail:ELS
+vic:rail:GVE,Gardenvale Railway Station,-37.8968,145.0044,1,
+vic:rail:GVE:P1,Gardenvale Railway Station Platform 1,-37.8968,145.0044,0,vic:rail:GVE
+vic:rail:GVE:P2,Gardenvale Railway Station Platform 2,-37.8968,145.0044,0,vic:rail:GVE
+vic:rail:NBN,North Brighton Railway Station,-37.9049,145.0026,1,
+vic:rail:NBN:P1,North Brighton Railway Station Platform 1,-37.9049,145.0026,0,vic:rail:NBN
+vic:rail:NBN:P2,North Brighton Railway Station Platform 2,-37.9049,145.0026,0,vic:rail:NBN
+vic:rail:MBN,Middle Brighton Railway Station,-37.9149,144.9959,1,
+vic:rail:MBN:P1,Middle Brighton Railway Station Platform 1,-37.9149,144.9959,0,vic:rail:MBN
+vic:rail:MBN:P2,Middle Brighton Railway Station Platform 2,-37.9149,144.9959,0,vic:rail:MBN
+vic:rail:BBH,Brighton Beach Railway Station,-37.9263,144.9893,1,
+vic:rail:BBH:P1,Brighton Beach Railway Station Platform 1,-37.9263,144.9893,0,vic:rail:BBH
+vic:rail:BBH:P2,Brighton Beach Railway Station Platform 2,-37.9263,144.9893,0,vic:rail:BBH
+vic:rail:HAM,Hampton Railway Station,-37.9381,145.0014,1,
+vic:rail:HAM:P1,Hampton Railway Station Platform 1,-37.9381,145.0014,0,vic:rail:HAM
+vic:rail:HAM:P2,Hampton Railway Station Platform 2,-37.9381,145.0014,0,vic:rail:HAM
+vic:rail:SHM,Sandringham Railway Station,-37.9503,145.0046,1,
+vic:rail:SHM:P1,Sandringham Railway Station Platform 1,-37.9503,145.0046,0,vic:rail:SHM
+vic:rail:SHM:P2,Sandringham Railway Station Platform 2,-37.9503,145.0046,0,vic:rail:SHM
+vic:rail:HKN,Hawksburn Railway Station,-37.8445,145.001,1,
+vic:rail:HKN:P1,Hawksburn Railway Station Platform 1,-37.8445,145.001,0,vic:rail:HKN
+vic:rail:HKN:P2,Hawksburn Railway Station Platform 2,-37.8445,145.001,0,vic:rail:HKN
+vic:rail:TOR,Toorak Railway Station,-37.8508,145.0137,1,
+vic:rail:TOR:P1,Toorak Railway Station Platform 1,-37.8508,145.0137,0,vic:rail:TOR
+vic:rail:TOR:P2,Toorak Railway Station Platform 2,-37.8508,145.0137,0,vic:rail:TOR
+vic:rail:ARM,Armadale Railway Station,-37.8557,145.0193,1,
+vic:rail:ARM:P1,Armadale Railway Station Platform 1,-37.8557,145.0193,0,vic:rail:ARM
+vic:rail:ARM:P2,Armadale Railway Station Platform 2,-37.8557,145.0193,0,vic:rail:ARM
+vic:rail:MAL,Malvern Railway Station,-37.8663,145.0293,1,
+vic:rail:MAL:P1,Malvern Railway Station Platform 1,-37.8663,145.0293,0,vic:rail:MAL
+vic:rail:MAL:P2,Malvern Railway Station Platform 2,-37.8663,145.0293,0,vic:rail:MAL
+vic:rail:CFD,Caulfield Railway Station,-37.877,145.0425,1,
+vic:rail:CFD:P1,Caulfield Railway Station Platform 1,-37.877,145.0425,0,vic:rail:CFD
+vic:rail:CFD:P2,Caulfield Railway Station Platform 2,-37.877,145.0425,0,vic:rail:CFD

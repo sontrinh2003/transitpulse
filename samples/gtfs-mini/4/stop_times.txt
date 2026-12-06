@@ -1,0 +1,3 @@
+trip_id,arrival_time,departure_time,stop_id,stop_sequence
+4-600-1,08:00:00,08:00:00,B-BBH,1
+4-624-1,08:00:00,08:00:00,B-MAL,1

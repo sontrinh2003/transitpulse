@@ -1,0 +1,3 @@
+stop_id,stop_name,stop_lat,stop_lon
+B-BBH,Brighton Beach Railway Station/Beach Rd,-37.9268,144.988
+B-MAL,Malvern Station/Glenferrie Rd,-37.8668,145.028

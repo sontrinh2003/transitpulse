@@ -1,0 +1,3 @@
+route_id,agency_id,route_short_name,route_long_name,route_type
+4-600,PTV,600,Route 600,3
+4-624,PTV,624,Route 624,3
