@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="Shouldly" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/TransitPulse.Shared/TransitPulse.Shared.csproj" />
+    <ProjectReference Include="../../src/TransitPulse.Importer/TransitPulse.Importer.csproj" />
+    <ProjectReference Include="../../src/TransitPulse.Worker/TransitPulse.Worker.csproj" />
+    <ProjectReference Include="../../src/TransitPulse.Api/TransitPulse.Api.csproj" />
+  </ItemGroup>
+</Project>

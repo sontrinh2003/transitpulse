@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TransitPulse.Api/TransitPulse.Api.csproj" />
+    <Project Path="src/TransitPulse.Importer/TransitPulse.Importer.csproj" />
+    <Project Path="src/TransitPulse.Shared/TransitPulse.Shared.csproj" />
+    <Project Path="src/TransitPulse.Worker/TransitPulse.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TransitPulse.Tests/TransitPulse.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+dist/
+node_modules/
+
+# Local secrets and settings: never commit
+.env
+
+# Tooling scratch
+.superpowers/
+*.user
+.vs/
+.idea/
