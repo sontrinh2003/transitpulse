@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { api, statusLabel } from '../api'
+import { AlertIcon } from '../components/AlertIcon'
+import { lineColour } from '../lineColours'
 import { usePolling } from '../usePolling'
 
 interface Props {
@@ -28,22 +30,29 @@ export function NetworkView({ selected, onSelect }: Props) {
 
   return (
     <ul className="network" aria-label="Lines">
-      {result.data.map((line) => (
+      {result.data.map((line) => {
+        const colour = lineColour(line.name)
+        return (
         <li key={line.routeId}>
           <button
             type="button"
             className={`network-line status-${line.status}`}
             aria-pressed={selected === line.routeId}
             onClick={() => onSelect(line.routeId)}
+            style={colour ? { borderLeftColor: colour } : undefined}
           >
-            <span className="network-name">{line.name}</span>
+            <span className="network-name">
+              {line.name}
+              {line.status !== 'normal' && <AlertIcon />}
+            </span>
             <span className="network-status">{statusLabel[line.status]}</span>
             <span className="network-ontime">
               {line.onTimeToday === null ? 'No arrivals recorded yet today' : `${line.onTimeToday}% on time today`}
             </span>
           </button>
         </li>
-      ))}
+        )
+      })}
     </ul>
   )
 }
