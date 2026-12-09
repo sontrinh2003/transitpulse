@@ -26,7 +26,15 @@ public class SingletonLockTests(TestDb db) : IClassFixture<TestDb>
 
         // Simulate a Postgres restart: every other session on the database is killed, releasing the lock.
         await db.ExecuteAsync("select pg_terminate_backend(pid) from pg_stat_activity where datname = current_database() and pid <> pg_backend_pid()");
-        (await second.TryAcquireAsync(CancellationToken.None)).ShouldBeTrue();
+
+        // Terminating a session is asynchronous: retry briefly, as the real Worker does every 30 s.
+        var acquired = false;
+        for (var attempt = 0; attempt < 50 && !acquired; attempt++)
+        {
+            acquired = await second.TryAcquireAsync(CancellationToken.None);
+            if (!acquired) await Task.Delay(100);
+        }
+        acquired.ShouldBeTrue();
 
         // The first worker must notice it lost the lock rather than keep polling alongside the second.
         (await first.TryAcquireAsync(CancellationToken.None)).ShouldBeFalse();

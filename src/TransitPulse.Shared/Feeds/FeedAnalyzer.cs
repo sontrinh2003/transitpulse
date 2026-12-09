@@ -106,18 +106,65 @@ public static partial class FeedAnalyzer
         return result;
     }
 
-    public static IReadOnlySet<SectionKey> BusSections(IReadOnlyList<string> lineStations, LineAlert alert)
+    /// <summary>
+    /// The sections a bus-replacement alert covers: every section between its outermost stations on
+    /// the line. Uses the alert's stops first. Some real alerts list junk stop IDs ("left", "1"), so
+    /// when fewer than two of its stops are on the line, falls back to station names in the alert's
+    /// text ("Buses replace trains between Parliament and Reservoir").
+    /// </summary>
+    public static IReadOnlySet<SectionKey> BusSections(IReadOnlyList<string> lineStations, LineAlert alert,
+        IReadOnlyList<string>? stationNames = null)
     {
         var indices = alert.StationIds
-            .Select(s => lineStations.ToList().IndexOf(s))
+            .Select(s => IndexOf(lineStations, s))
             .Where(i => i >= 0)
             .ToList();
+
+        if (indices.Count < 2 && stationNames is not null)
+        {
+            indices = StationsNamedIn(alert.Header, stationNames);
+            if (indices.Count < 2) indices = StationsNamedIn(alert.Description, stationNames);
+        }
+
         var set = new HashSet<SectionKey>();
         if (indices.Count < 2) return set;
 
         for (var i = indices.Min(); i < indices.Max(); i++)
             set.Add(new SectionKey(lineStations[i], lineStations[i + 1]));
         return set;
+    }
+
+    private static int IndexOf(IReadOnlyList<string> list, string value)
+    {
+        for (var i = 0; i < list.Count; i++)
+            if (list[i] == value) return i;
+        return -1;
+    }
+
+    /// <summary>
+    /// Positions on the line of stations named in the sentence of the text that describes the bus
+    /// replacement. Other sentences are ignored: a real alert went on to say "A train service will
+    /// operate between Flinders Street and Darling", which is where trains still run. Longer names are
+    /// matched first and blanked out, so "West Footscray" isn't also counted as "Footscray".
+    /// </summary>
+    private static List<int> StationsNamedIn(string text, IReadOnlyList<string> stationNames)
+    {
+        var found = new List<int>();
+        var sentence = Sentences().Split(text ?? "").FirstOrDefault(IsBusReplacementText);
+        if (sentence is null) return found;
+
+        var remaining = sentence;
+        foreach (var (name, index) in stationNames
+                     .Select((name, index) => (name, index))
+                     .Where(x => !string.IsNullOrWhiteSpace(x.name))
+                     .OrderByDescending(x => x.name.Length))
+        {
+            var pattern = new Regex($@"\b{Regex.Escape(name)}\b", RegexOptions.IgnoreCase);
+            if (!pattern.IsMatch(remaining)) continue;
+            found.Add(index);
+            remaining = pattern.Replace(remaining, m => new string(' ', m.Length));
+        }
+        return found;
     }
 
     // active_period is deprecated in the latest schema but is what producers (including
@@ -133,6 +180,9 @@ public static partial class FeedAnalyzer
     // GTFS Realtime has no "bus replacement" effect value, so the alert text is the signal.
     private static bool IsBusReplacementText(string text) =>
         BusThenReplace().IsMatch(text) || ReplaceThenBus().IsMatch(text);
+
+    [GeneratedRegex(@"(?<=[.!?])\s+")]
+    private static partial Regex Sentences();
 
     [GeneratedRegex(@"\bbus(es)?\b.*\breplac", RegexOptions.IgnoreCase)]
     private static partial Regex BusThenReplace();

@@ -153,6 +153,56 @@ public class FeedAnalyzerTests
             [new SectionKey("SYR", "PRA"), new SectionKey("PRA", "WIN")], ignoreOrder: true);
     }
 
+    private static readonly string[] Names = ["Flinders Street", "Richmond", "South Yarra", "Prahran", "Windsor", "Balaclava"];
+
+    [Fact]
+    public void BusSections_JunkStopIds_FallBackToStationNamesInText()
+    {
+        // Seen in the real feed: an active bus replacement whose informed stops are "left", "1", "right", "2".
+        var alert = new LineAlert("a1", "Planned work: Buses replace trains between Richmond and Prahran", "",
+            ["r1"], ["left", "1", "right", "2"], true, null);
+        FeedAnalyzer.BusSections(Line, alert, Names).ShouldBe(
+            [new SectionKey("RMD", "SYR"), new SectionKey("SYR", "PRA")], ignoreOrder: true);
+    }
+
+    [Fact]
+    public void BusSections_TextFallback_UsesDescriptionWhenHeaderHasNoStations()
+    {
+        var alert = new LineAlert("a1", "Planned works", "Buses replace trains from South Yarra to Windsor.",
+            ["r1"], [], true, null);
+        FeedAnalyzer.BusSections(Line, alert, Names).ShouldBe(
+            [new SectionKey("SYR", "PRA"), new SectionKey("PRA", "WIN")], ignoreOrder: true);
+    }
+
+    [Fact]
+    public void BusSections_TextFallback_OnlyTheBusSentenceCounts()
+    {
+        // Shape of a real unplanned disruption: the second sentence names where trains still run.
+        var alert = new LineAlert("a1", "Suspended",
+            "Buses replace trains between Prahran and Windsor due to emergency services attending to a serious incident. " +
+            "Allow an extra 45 minutes. A train service will operate between Flinders Street and Prahran, with delays.",
+            ["r1"], [], true, null);
+        FeedAnalyzer.BusSections(Line, alert, Names).ShouldBe([new SectionKey("PRA", "WIN")]);
+    }
+
+    [Fact]
+    public void BusSections_TextFallback_LongerNameWins()
+    {
+        string[] line = ["FSY", "WFY", "TOT"];
+        string[] names = ["Footscray", "West Footscray", "Tottenham"];
+        var alert = new LineAlert("a1", "Buses replace trains between West Footscray and Tottenham", "", ["r1"], [], true, null);
+        // "Footscray" inside "West Footscray" must not count as a mention of Footscray.
+        FeedAnalyzer.BusSections(line, alert, names).ShouldBe([new SectionKey("WFY", "TOT")]);
+    }
+
+    [Fact]
+    public void BusSections_RealStopsPreferredOverText()
+    {
+        var alert = new LineAlert("a1", "Buses replace trains between Flinders Street and Balaclava", "",
+            ["r1"], ["SYR", "PRA"], true, null);
+        FeedAnalyzer.BusSections(Line, alert, Names).ShouldBe([new SectionKey("SYR", "PRA")]);
+    }
+
     [Fact]
     public void BusSections_SingleStation_Empty()
     {
