@@ -54,6 +54,16 @@ public class SnapshotBuilderTests
     }
 
     [Fact]
+    public void Build_BusAlertWithJunkStops_StillDisruptsLineFromText()
+    {
+        var bus = new LineAlert("a1", "Planned work: Buses replace trains between South Yarra and Windsor", "",
+            ["SHM"], ["left", "1"], true, null);
+        var shm = Build([], bus).Lines.Single(l => l.RouteId == "SHM");
+        shm.Status.ShouldBe(LineStatus.Disrupted);
+        shm.Sections.Where(s => s.State == SectionState.BusReplacement).Select(s => s.FromStation).ShouldBe(["SYR", "PRA"]);
+    }
+
+    [Fact]
     public void Build_AlertMatchedByStation()
     {
         var lift = new LineAlert("lift", "Lift out of service at Richmond", "", [], ["RMD"], false, null);

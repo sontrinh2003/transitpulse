@@ -17,6 +17,7 @@ public static class SnapshotBuilder
         foreach (var line in lines)
         {
             var stationIds = line.Stations.Select(s => s.StationId).ToList();
+            var stationNames = line.Stations.Select(s => s.Name).ToList();
             var onLine = stationIds.ToHashSet();
 
             var sectionDelays = FeedAnalyzer.SectionDelays(stationIds, delays.Where(d => d.RouteId == line.RouteId));
@@ -29,7 +30,7 @@ public static class SnapshotBuilder
                 .ToList();
 
             var busSections = lineAlerts.Where(a => a.IsBusReplacement)
-                .SelectMany(a => FeedAnalyzer.BusSections(stationIds, a))
+                .SelectMany(a => FeedAnalyzer.BusSections(stationIds, a, stationNames))
                 .ToHashSet();
 
             var sections = new List<SectionSnapshot>();
