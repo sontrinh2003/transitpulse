@@ -38,10 +38,15 @@ public static class GtfsImporter
         var stationOf = stops.ToDictionary(s => s.Id, s => s.Parent ?? s.Id);
         string Station(string stopId) => stationOf.GetValueOrDefault(stopId, stopId);
 
+        // Transport Victoria publishes each line as "Sandringham" / "Sandringham Line", plus a second
+        // route per line for planned replacement buses (short name "Replacement Bus"). Lines use the
+        // short name; replacement-bus routes are not lines.
         var routes = ReadAll(source, MetroTrain, "routes.txt", required: true, csv => (
-            Id: csv["route_id"],
-            Name: string.IsNullOrEmpty(csv["route_long_name"]) ? csv["route_short_name"] : csv["route_long_name"]))
-            .ToDictionary(r => r.Id, r => r.Name);
+                Id: csv["route_id"],
+                Short: csv["route_short_name"],
+                Long: csv["route_long_name"]))
+            .Where(r => !r.Short.Equals("Replacement Bus", StringComparison.OrdinalIgnoreCase))
+            .ToDictionary(r => r.Id, r => string.IsNullOrEmpty(r.Short) ? r.Long : r.Short);
 
         var trips = ReadAll(source, MetroTrain, "trips.txt", required: true, csv => new Trip(
             csv["trip_id"], csv["route_id"], csv["service_id"], csv["trip_headsign"],
@@ -77,7 +82,14 @@ public static class GtfsImporter
         foreach (var (routeId, name) in routes)
         {
             var order = LineOrder(trips.Values.Where(t => t.RouteId == routeId), byTrip);
-            if (order.Count >= 2) lines.Add((routeId, name, order));
+            if (order.Count < 2) continue;
+            // A loop (the City Circle) can't be drawn as a line from one end to the other.
+            if (order.Distinct().Count() != order.Count)
+            {
+                warnings.Add($"Skipped route {name} ({routeId}): its stopping pattern visits a station more than once");
+                continue;
+            }
+            lines.Add((routeId, name, order));
         }
         if (lines.Count == 0)
             throw new GtfsImportException("GTFS metro train data produced no lines (no trips with stop times)");
