@@ -22,7 +22,6 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
-
   importer:
     build:
       context: .
@@ -30,10 +29,13 @@ services:
     image: transitpulse-importer:dev
     environment:
       POSTGRES_CONNECTION: "Host=postgres;Database=transitpulse;Username=transitpulse;Password=transitpulse"
+      GTFS_SOURCE: /data/gtfs.zip
+    volumes:
+      - /mnt/d/transitpulse-data:/data:ro
     depends_on:
       postgres:
         condition: service_healthy
-
+ 
   samples:
     build:
       context: .
@@ -56,6 +58,8 @@ services:
     environment:
       POSTGRES_CONNECTION: "Host=postgres;Database=transitpulse;Username=transitpulse;Password=transitpulse"
       REDIS_CONNECTION: "redis:6379"
+      FEED_MODE: live
+      TRANSIT_API_KEY: ${TRANSIT_API_KEY:?Set TRANSIT_API_KEY in .env}
     volumes:
       - feeds:/app/samples/feeds
     depends_on:
