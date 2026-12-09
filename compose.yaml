@@ -1,0 +1,97 @@
+name: transitpulse
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: transitpulse
+      POSTGRES_PASSWORD: transitpulse
+      POSTGRES_DB: transitpulse
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U transitpulse -d transitpulse"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:8
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  importer:
+    build:
+      context: .
+      dockerfile: src/TransitPulse.Importer/Dockerfile
+    image: transitpulse-importer:dev
+    environment:
+      POSTGRES_CONNECTION: "Host=postgres;Database=transitpulse;Username=transitpulse;Password=transitpulse"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  samples:
+    build:
+      context: .
+      dockerfile: src/TransitPulse.Worker/Dockerfile
+    image: transitpulse-worker:dev
+    command: ["generate-samples"]
+    environment:
+      POSTGRES_CONNECTION: "Host=postgres;Database=transitpulse;Username=transitpulse;Password=transitpulse"
+    volumes:
+      - feeds:/app/samples/feeds
+    depends_on:
+      importer:
+        condition: service_completed_successfully
+
+  worker:
+    build:
+      context: .
+      dockerfile: src/TransitPulse.Worker/Dockerfile
+    image: transitpulse-worker:dev
+    environment:
+      POSTGRES_CONNECTION: "Host=postgres;Database=transitpulse;Username=transitpulse;Password=transitpulse"
+      REDIS_CONNECTION: "redis:6379"
+    volumes:
+      - feeds:/app/samples/feeds
+    depends_on:
+      redis:
+        condition: service_healthy
+      importer:
+        condition: service_completed_successfully
+      samples:
+        condition: service_completed_successfully
+
+  api:
+    build:
+      context: .
+      dockerfile: src/TransitPulse.Api/Dockerfile
+    image: transitpulse-api:dev
+    environment:
+      POSTGRES_CONNECTION: "Host=postgres;Database=transitpulse;Username=transitpulse;Password=transitpulse"
+      REDIS_CONNECTION: "redis:6379"
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      importer:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    image: transitpulse-web:dev
+    ports: ["127.0.0.1:8088:8080"]
+    depends_on:
+        api: 
+          condition: service_started
+
+volumes:
+  pgdata:
+  feeds:
