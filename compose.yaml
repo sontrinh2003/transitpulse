@@ -36,20 +36,6 @@ services:
       postgres:
         condition: service_healthy
  
-  samples:
-    build:
-      context: .
-      dockerfile: src/TransitPulse.Worker/Dockerfile
-    image: transitpulse-worker:dev
-    command: ["generate-samples"]
-    environment:
-      POSTGRES_CONNECTION: "Host=postgres;Database=transitpulse;Username=transitpulse;Password=transitpulse"
-    volumes:
-      - feeds:/app/samples/feeds
-    depends_on:
-      importer:
-        condition: service_completed_successfully
-
   worker:
     build:
       context: .
@@ -60,16 +46,12 @@ services:
       REDIS_CONNECTION: "redis:6379"
       FEED_MODE: live
       TRANSIT_API_KEY: ${TRANSIT_API_KEY:?Set TRANSIT_API_KEY in .env}
-    volumes:
-      - feeds:/app/samples/feeds
     depends_on:
       redis:
         condition: service_healthy
       importer:
         condition: service_completed_successfully
-      samples:
-        condition: service_completed_successfully
-
+      
   api:
     build:
       context: .
@@ -98,4 +80,4 @@ services:
 
 volumes:
   pgdata:
-  feeds:
+
