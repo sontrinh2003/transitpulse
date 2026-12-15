@@ -33,9 +33,7 @@ services:
     restart: "on-failure:3"
     environment:
       POSTGRES_CONNECTION: "Host=postgres;Database=transitpulse;Username=transitpulse;Password=transitpulse"
-      GTFS_SOURCE: /data/gtfs.zip
-    volumes:
-      - /mnt/d/transitpulse-data:/data:ro
+      GTFS_SOURCE: samples/gtfs-mini
     depends_on:
       postgres:
         condition: service_healthy
