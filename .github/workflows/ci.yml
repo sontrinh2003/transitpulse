@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  # TODO 1: run on every pull request, and on pushes to main only
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    # Containers GitHub starts next to the job, like Compose services
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: transitpulse
+          POSTGRES_PASSWORD: transitpulse
+          POSTGRES_DB: transitpulse
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U transitpulse -d transitpulse"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        # TODO 2: redis:8, port 6379, and a health check using redis-cli ping
+        image: redis:8
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+
+    steps:
+      # TODO 3: get the code onto the runner (actions/checkout, major version v6)
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      # TODO 4: run the .NET tests
+      - run: dotnet test
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      # TODO 5: three run steps: install exactly what package-lock.json says,
+      #         run the tests once (not in watch mode), then build
+      - run: npm ci
+      - run: npm test -- --run
+      - run: npm run build
