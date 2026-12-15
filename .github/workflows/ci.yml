@@ -55,3 +55,40 @@ jobs:
       - run: npm ci
       - run: npm test -- --run
       - run: npm run build
+
+  images:
+    # TODO 1: only build images once the dotnet and web jobs have both passed
+    needs: [dotnet, web]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read     # read the code
+      packages: write    # push to GHCR
+    strategy:
+      matrix:
+        include:
+          - name: api
+            dockerfile: src/TransitPulse.Api/Dockerfile
+          - name: worker
+            dockerfile: src/TransitPulse.Worker/Dockerfile
+          - name: importer
+            dockerfile: src/TransitPulse.Importer/Dockerfile
+          - name: web
+            dockerfile: web/Dockerfile
+    steps:
+      - uses: actions/checkout@v6
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          # TODO 3: push only when this run is a push to main, not for a pull request
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          # TODO 4: tag as ghcr.io/<owner>/transitpulse-<name>:<full commit SHA>
+          tags: ghcr.io/${{ github.repository_owner }}/transitpulse-${{ matrix.name }}:${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
