@@ -66,6 +66,7 @@ jobs:
       contents: read     # read the code
       packages: write    # push to GHCR
     strategy:
+      fail-fast: false
       matrix:
         include:
           - name: api
