@@ -11,7 +11,7 @@ COPY web/ ./
 RUN npm run build
 
 # ---------- Stage 2: serve the files ----------
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM nginxinc/nginx-unprivileged:mainline-alpine
 USER root
 RUN apk upgrade --no-cache
 USER 101
