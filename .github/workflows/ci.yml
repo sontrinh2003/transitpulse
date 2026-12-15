@@ -60,6 +60,8 @@ jobs:
     # TODO 1: only build images once the dotnet and web jobs have both passed
     needs: [dotnet, web]
     runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/transitpulse-${{ matrix.name }}:${{ github.sha }}
     permissions:
       contents: read     # read the code
       packages: write    # push to GHCR
@@ -86,9 +88,19 @@ jobs:
         with:
           context: .
           file: ${{ matrix.dockerfile }}
-          # TODO 3: push only when this run is a push to main, not for a pull request
-          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-          # TODO 4: tag as ghcr.io/<owner>/transitpulse-<name>:<full commit SHA>
-          tags: ghcr.io/${{ github.repository_owner }}/transitpulse-${{ matrix.name }}:${{ github.sha }}
+          load: true          # keep the image on the runner so Trivy can scan it
+          tags: ${{ env.IMAGE }}
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+      - name: Scan for critical vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+
+      - name: Publish
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker push "$IMAGE"
