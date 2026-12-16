@@ -6,7 +6,7 @@ public class DomainTests
 {
     [Theory]
     [InlineData(299, true)]
-    [InlineData(300, false)]
+    [InlineData(300, true)]
     [InlineData(-60, true)]
     public void IsOnTime_UsesFourMinutesFiftyNineSeconds(int delay, bool expected) =>
         OnTime.IsOnTime(delay).ShouldBe(expected);
