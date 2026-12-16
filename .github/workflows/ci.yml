@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  # TODO 1: run on every pull request, and on pushes to main only
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    # Containers GitHub starts next to the job, like Compose services
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: transitpulse
+          POSTGRES_PASSWORD: transitpulse
+          POSTGRES_DB: transitpulse
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U transitpulse -d transitpulse"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        # TODO 2: redis:8, port 6379, and a health check using redis-cli ping
+        image: redis:8
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+
+    steps:
+      # TODO 3: get the code onto the runner (actions/checkout, major version v6)
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      # TODO 4: run the .NET tests
+      - run: dotnet test
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      # TODO 5: three run steps: install exactly what package-lock.json says,
+      #         run the tests once (not in watch mode), then build
+      - run: npm ci
+      - run: npm test -- --run
+      - run: npm run build
+
+  images:
+    # TODO 1: only build images once the dotnet and web jobs have both passed
+    needs: [dotnet, web]
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/transitpulse-${{ matrix.name }}:${{ github.sha }}
+    permissions:
+      contents: read     # read the code
+      packages: write    # push to GHCR
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: api
+            dockerfile: src/TransitPulse.Api/Dockerfile
+          - name: worker
+            dockerfile: src/TransitPulse.Worker/Dockerfile
+          - name: importer
+            dockerfile: src/TransitPulse.Importer/Dockerfile
+          - name: web
+            dockerfile: web/Dockerfile
+    steps:
+      - uses: actions/checkout@v6
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          load: true          # keep the image on the runner so Trivy can scan it
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+
+      - name: Scan for critical vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+
+      - name: Publish
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker push "$IMAGE"
+  ci-ok:
+    if: always()
+    needs: [dotnet, web, images]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless every job succeeded
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1
+      - run: echo "All CI jobs passed"
