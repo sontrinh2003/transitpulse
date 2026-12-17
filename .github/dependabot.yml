@@ -32,3 +32,9 @@ updates:
       - /web
     schedule:
       interval: weekly
+    groups:
+      docker:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "dotnet/*"
+        update-types: ["version-update:semver-major"]
