@@ -1,5 +1,5 @@
 # ---------- Stage 1: build the dashboard ----------
-FROM node:22-slim AS build
+FROM node:25-slim AS build
 WORKDIR /web
 
 # Dependencies first: these two files decide what npm installs
