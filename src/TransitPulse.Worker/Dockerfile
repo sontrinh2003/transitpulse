@@ -12,7 +12,7 @@ COPY src/TransitPulse.Shared/ src/TransitPulse.Shared/
 COPY src/TransitPulse.Worker/ src/TransitPulse.Worker/
 RUN dotnet publish src/TransitPulse.Worker/TransitPulse.Worker.csproj -c Release -o /app --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 WORKDIR /app
 COPY --from=build /app .
 # Create the replay-feed folder as root, then hand it to the app user,
