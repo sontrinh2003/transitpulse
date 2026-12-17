@@ -1,7 +1,6 @@
 name: CI
 
 on:
-  # TODO 1: run on every pull request, and on pushes to main only
   pull_request:
   push:
     branches: [main]
@@ -9,7 +8,6 @@ on:
 jobs:
   dotnet:
     runs-on: ubuntu-latest
-    # Containers GitHub starts next to the job, like Compose services
     services:
       postgres:
         image: postgres:17
@@ -22,20 +20,16 @@ jobs:
           --health-cmd "pg_isready -U transitpulse -d transitpulse"
           --health-interval 5s --health-timeout 3s --health-retries 10
       redis:
-        # TODO 2: redis:8, port 6379, and a health check using redis-cli ping
         image: redis:8
         ports: ["6379:6379"]
         options: >-
           --health-cmd "redis-cli ping"
           --health-interval 5s --health-timeout 3s --health-retries 10
-
     steps:
-      # TODO 3: get the code onto the runner (actions/checkout, major version v6)
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
-      # TODO 4: run the .NET tests
       - run: dotnet test
 
   web:
@@ -50,14 +44,11 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
-      # TODO 5: three run steps: install exactly what package-lock.json says,
-      #         run the tests once (not in watch mode), then build
       - run: npm ci
       - run: npm test -- --run
       - run: npm run build
 
   images:
-    # TODO 1: only build images once the dotnet and web jobs have both passed
     needs: [dotnet, web]
     runs-on: ubuntu-latest
     env:
@@ -105,9 +96,36 @@ jobs:
       - name: Publish
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: docker push "$IMAGE"
+  smoke:
+    needs: [dotnet, web]
+    runs-on: ubuntu-latest
+    env:
+      TRANSIT_API_KEY: ci-placeholder-not-a-real-key
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start the stack (portable compose.yaml only)
+        run: docker compose -f compose.yaml up -d --build
+
+      - name: Wait for the API to be ready
+        run: |
+          for _ in $(seq 1 30); do
+            if docker run --rm --network transitpulse_default curlimages/curl:8.11.1 -fsS http://api:8080/health/ready; then
+              echo; echo "API is ready"; exit 0
+            fi
+            sleep 5
+          done
+          echo "API never became ready"; exit 1
+
+      - name: Dashboard is served through nginx
+        run: curl -fsS -o /dev/null -w "%{http_code}\n" http://localhost:8088/
+
+      - name: Show logs if anything failed
+        if: failure()
+        run: docker compose -f compose.yaml logs --no-color --tail 50
   ci-ok:
     if: always()
-    needs: [dotnet, web, images]
+    needs: [dotnet, web, images, smoke]
     runs-on: ubuntu-latest
     steps:
       - name: Fail unless every job succeeded
