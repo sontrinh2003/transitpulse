@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: transitpulse
+spec:
+  selector:
+    app: postgres          # send traffic to Pods with this label
+  ports:
+    - port: 5432
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: transitpulse
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:                # the Pod to create, like a Compose service
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              value: transitpulse
+            - name: POSTGRES_DB
+              value: transitpulse
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:      # read it from the Secret you just created
+                  name: postgres
+                  key: password
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+          readinessProbe:          # like Compose's healthcheck
+            exec:
+              command: ["pg_isready", "-U", "transitpulse", "-d", "transitpulse"]
+            periodSeconds: 5
+          resources:
+            requests: { memory: 256Mi, cpu: 100m }
+            limits: { memory: 512Mi }
+  volumeClaimTemplates:      # each Pod gets its own disk that outlives it
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi
