@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: transitpulse-config
+  namespace: transitpulse
+data:
+  REDIS_CONNECTION: "redis:6379"

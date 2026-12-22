@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: transitpulse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      containers:
+        - name: worker
+          image: ghcr.io/sontrinh2003/transitpulse-worker:02cf834337f9a22de061154492306e73774d9843
+          ports:
+            - containerPort: 8081
+          envFrom:
+            - configMapRef:
+                name: transitpulse-config   # every key in the ConfigMap becomes an env var
+          env:
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+            - name: POSTGRES_CONNECTION
+              value: "Host=postgres;Database=transitpulse;Username=transitpulse;Password=$(PG_PASSWORD)"
+            - name: FEED_MODE
+              value: "live"
+            - name: TRANSIT_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: transit-api
+                  key: key
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8081
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 100m
+            limits:
+              memory: 256Mi
