@@ -28,7 +28,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ghcr.io/sontrinh2003/transitpulse-web:02cf834337f9a22de061154492306e73774d9843
+          image: ghcr.io/sontrinh2003/transitpulse-web:7f92a3ad9177908d5145255fcf91fe1025c59c9c
           ports:
             - containerPort: 8080
           readinessProbe:
