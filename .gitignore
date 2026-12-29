@@ -16,3 +16,9 @@ node_modules/
 # Replay feeds made by "TransitPulse.Worker generate-samples": different on every run
 samples/feeds/
 compose.override.yaml
+
+.terraform/
+*.tfstate
+*.tfstate.*
+infra/backend.hcl
+tfplan
